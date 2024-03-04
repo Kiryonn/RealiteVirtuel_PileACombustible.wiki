@@ -11,11 +11,5 @@ The application name and version can be changed within Unity settings.
 `DataSaver.cs` is a singleton that is in charge of logging everything.
 This is the script you need to modify if you need more fonctionality.
 
-## How to log something
+## <div style="color:blue;">How to log something</div>
 Just call `DataSaver.Instance.Log("my_message")`.
-
-<style>
-h2 {
-color: blue;
-}
-</style>
