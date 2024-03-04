@@ -6,4 +6,4 @@ First of all, i encourage you to play the game.
 
 Once you completed the game (this shouldn't take long anyways), here is what you probably want to know:
 - [Translation](Translation)
-- Logs
+- [Logs](Logs)
