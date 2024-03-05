@@ -1,7 +1,3 @@
-- How it works
-- Create translation for a new language
-- Create automatically translatable text
-
 ## How it works
 As of now, `ScriptableObjects` are used to translate everything.
 
@@ -12,6 +8,8 @@ For example, the main menu has it's own context. Same with the assmbly scene. It
 Then we have a `Translation` scriptable object that takes all contexts and a flag for the language.
 
 Finally, we have a `TranslationRefs` scriptable object, which only contains an array of translations. (I reconise that there might be a better way)
+
+***
 
 ## Create translation for a new language
 First, locate the folder `Assets/ScriptableObjects/Languages/`.
@@ -24,10 +22,20 @@ Once you finished translating everything, create a `Translation` scriptable obje
 
 Finally, add the file in the list within the inspector of the `TranslationRefs` file.
 
+***
+
 ## Create automatically translatable text
 Let's say you want to create a new feature in the game, for example a UI element with some text, a dialog, or pretty much anything that will have to display text. Here is what you'll have to do:
 
 - Make the script of your element inherit `LangUpdatable`, it is itself inheriting from Monobehaviour so you can use all other methods like `Start`, `Awake`, `OnDestroy`...
 - If you have some lines of code to put into `Start`, make sure to write `new Start` instead and to write `base.Start();` in it after referencing all your texts that needs to be translated automatically (order is important).
 - Same goes with `OnDestroy`, use `new OnDestroy`. Here tho, you can place the `base.OnDestroy();`pretty much anywhere in your own `OnDestroy` method. It will not have any impact whatsoever as long as you write it.
-- 
+- You will probably have an error if you don't implement the `UpdateLang` method. Most IDEs will let you know and create it automatically, but in case you don't have one that does it, write:
+```cs
+public override void UpdateLang(Translation lang)
+{
+    // update your texts here
+}
+```
+
+Don't hesitate to look at how it was used in my other scripts to give you some ideas of what you can do with it.
