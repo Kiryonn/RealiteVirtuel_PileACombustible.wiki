@@ -34,12 +34,12 @@ Let's say you want to create a new feature in the game, for example a UI element
 - Same goes with `OnDestroy`, use `new OnDestroy`. Here tho, you can place the `base.OnDestroy();`pretty much anywhere in your own `OnDestroy` method. It will not have any impact whatsoever as long as you write it.
 - You will probably have an error if you don't implement the `UpdateLang` method. Most IDEs will let you know and create it automatically, but in case you don't have one that does it, write:
 ```cs
-public override void UpdateLang(Translation lang)
+public override void OnLangUpdated(Translation lang)
 {
     // update your texts here
+    // note that this is called automatically on the creation of your object thanks to the `base.Start();` mentionned earlier.
 }
 ```
-
 Don't hesitate to look at how it was used in my other scripts to give you some ideas of what you can do with it.
 
 Note that you might have to create a `Context` for your needs, in which case you will have to make it for all other existing language (or just english at least and let other people translate the rest)
