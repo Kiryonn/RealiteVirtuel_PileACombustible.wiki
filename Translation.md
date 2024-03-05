@@ -1,4 +1,4 @@
-## How it works
+## ${\color{lightgreen}How \space it \space works}$
 As of now, `ScriptableObjects` are used to translate everything.
 
 Every language is separated into `Context`.
@@ -9,9 +9,11 @@ Then we have a `Translation` scriptable object that takes all contexts and a fla
 
 Finally, we have a `TranslationRefs` scriptable object, which only contains an array of translations. (I reconise that there might be a better way)
 
+Note that there is no fallback language yet, so if you want to implement it, please do.
+
 ***
 
-## Create translation for a new language
+## ${\color{lightgreen}Create \space translation \space for \space a \space new \space language}$
 First, locate the folder `Assets/ScriptableObjects/Languages/`.
 
 Then create a folder to hold all your contexts. You might want to just copy paste the english folder and rename it. It is also safer in case you forget to translate something as it will contain the english translation by default.
@@ -24,7 +26,7 @@ Finally, add the file in the list within the inspector of the `TranslationRefs` 
 
 ***
 
-## Create automatically translatable text
+## ${\color{lightgreen}Create \space automatically \space translatable \space text}$
 Let's say you want to create a new feature in the game, for example a UI element with some text, a dialog, or pretty much anything that will have to display text. Here is what you'll have to do:
 
 - Make the script of your element inherit `LangUpdatable`, it is itself inheriting from Monobehaviour so you can use all other methods like `Start`, `Awake`, `OnDestroy`...
@@ -39,3 +41,5 @@ public override void UpdateLang(Translation lang)
 ```
 
 Don't hesitate to look at how it was used in my other scripts to give you some ideas of what you can do with it.
+
+Note that you might have to create a `Context` for your needs, in which case you will have to make it for all other existing language (or just english at least and let other people translate the rest)
